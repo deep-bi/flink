@@ -32,6 +32,10 @@ on:
         description: "The Java version to use."
         default: 8
         type: number
+      run_e2e:
+        description: "Whether to run the end-to-end test groups."
+        default: true
+        type: boolean
     secrets:
       s3_bucket:
         required: false
@@ -289,6 +293,7 @@ jobs:
   e2e:
     name: "E2E (group ${{ matrix.group }})"
     needs: compile
+    if: inputs.run_e2e
     # the end to end tests are not executed in Flink's CI Docker container due to problems when running Docker-in-Docker
     runs-on: ubuntu-22.04
     timeout-minutes: 310

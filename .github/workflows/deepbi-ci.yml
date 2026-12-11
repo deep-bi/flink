@@ -13,7 +13,8 @@
 # limitations under the License.
 
 # Runs Flink's own CI (template.flink-ci.yml: compile, packaging, the core/python/table/connect/tests/misc
-# test stages and the e2e groups) for pull requests into deep/* branches, on one JDK.
+# test stages and, when asked, the e2e groups) on one JDK. Pull requests into deep/* branches skip the
+# e2e groups; deepbi-release.yml calls this workflow with them before every release.
 
 name: "Deepbi CI Workflow"
 
@@ -30,14 +31,34 @@ on:
           - "11"
           - "17"
           - "21"
+      e2e:
+        description: "Also run the end-to-end test groups"
+        required: false
+        type: boolean
+        default: false
+  workflow_call:
+    inputs:
+      e2e:
+        required: false
+        type: boolean
+        default: false
+    secrets:
+      IT_CASE_S3_BUCKET:
+        required: false
+      IT_CASE_S3_ACCESS_KEY:
+        required: false
+      IT_CASE_S3_SECRET_KEY:
+        required: false
   pull_request:
     # no paths-ignore: a skipped workflow never reports the required "CI result" check
     branches:
       - 'deep/**'
 
+# when called from the release workflow, github.workflow is the caller's name, so a release never
+# shares a group with a pull request or a manual run; only pull requests cancel older runs
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions: read-all
 
@@ -82,6 +103,7 @@ jobs:
       workflow-caller-id: deepbi-java${{ needs.resolve.outputs.jdk }}
       environment: ${{ needs.resolve.outputs.environment }}
       jdk_version: ${{ fromJSON(needs.resolve.outputs.jdk) }}
+      run_e2e: ${{ inputs.e2e || false }}
     secrets:
       s3_bucket: ${{ secrets.IT_CASE_S3_BUCKET }}
       s3_access_key: ${{ secrets.IT_CASE_S3_ACCESS_KEY }}

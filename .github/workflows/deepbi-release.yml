@@ -12,26 +12,31 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-# Builds the Flink binary distribution of a deep/* branch, smoke-tests it and creates a draft GitHub
-# release v<version> with the tarball and its sha512. The version comes from pom.xml and must be a
-# Deep.BI version (x.y.z-deepbiN or x.y.z-patchN).
+# Runs the full CI of a deep/* branch (deepbi-ci.yml on JDK 8, e2e groups included), then builds the
+# Flink binary distribution, smoke-tests it and creates a draft GitHub release v<version> with the
+# tarball and its sha512. The version comes from pom.xml and must be a Deep.BI version
+# (x.y.z-deepbiN or x.y.z-patchN).
 
 name: "Deepbi Release Workflow"
 
 on:
   workflow_dispatch:
 
+# one release run per branch at a time; a second run waits, then stops at the release check
+concurrency:
+  group: deepbi-release-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions: {}
+
 jobs:
-  build-test-and-release:
+  # fails in seconds, before the CI run, for a wrong branch, a non-Deep.BI version or one already released
+  validate:
+    name: "Validate"
     runs-on: ubuntu-latest
     permissions:
+      # the releases API lists drafts only to tokens with push access
       contents: write
-    timeout-minutes: 120
-    # one release run per branch at a time; a second run waits, then stops at the release check
-    concurrency:
-      group: deepbi-release-${{ github.ref }}
-      cancel-in-progress: false
-
     steps:
       - name: Release branch name validation
         run: |
@@ -42,13 +47,49 @@ jobs:
 
       - name: Checkout code
         uses: actions/checkout@v7
-        with:
-          fetch-depth: 0   # tags and history for the change list
+
+      - name: Check that the version is a Deep.BI version
+        run: |
+          set -euo pipefail
+          version=$(python3 -I -c 'import sys, xml.etree.ElementTree as ET; print((ET.parse(sys.argv[1]).getroot().findtext("{*}version") or "").strip())' pom.xml)
+          if [[ ! "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+-(deepbi|patch)[0-9]+$ ]]; then
+            echo "::error::'$version' is not a Deep.BI release version (x.y.z-deepbiN or x.y.z-patchN). Set it with tools/releasing/update_branch_version.sh first."
+            exit 1
+          fi
+          echo "Release version: $version"
 
       - name: Check that the version has no release yet
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: bash .github/scripts/check-no-release.sh
+
+  ci:
+    name: "CI"
+    needs: validate
+    uses: ./.github/workflows/deepbi-ci.yml
+    # the called workflows ask for read-all and cannot get more than this job grants
+    permissions: read-all
+    # runs on deepbi-ci's default JDK 8, the JDK the release is built with
+    with:
+      e2e: true
+    secrets:
+      IT_CASE_S3_BUCKET: ${{ secrets.IT_CASE_S3_BUCKET }}
+      IT_CASE_S3_ACCESS_KEY: ${{ secrets.IT_CASE_S3_ACCESS_KEY }}
+      IT_CASE_S3_SECRET_KEY: ${{ secrets.IT_CASE_S3_SECRET_KEY }}
+
+  build-test-and-release:
+    name: "Build, test and release"
+    needs: ci
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    timeout-minutes: 120
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0   # tags and history for the change list
 
       # Flink 1.20 release binaries are built with JDK 8
       - name: Set up JDK 8
