@@ -217,6 +217,9 @@ under the License.
 		<!-- Can be set to any value to reproduce a specific build. -->
 		<test.randomization.seed/>
 		<test.unit.pattern>**/*Test.*,**/Tests.*</test.unit.pattern>
+		<!-- Not 3.18.0 or 3.20.0+: those are built with JDK 21+, and the Scala 2.12.7
+		     compiler cannot read their class files. -->
+		<commons-lang3.version>3.19.0</commons-lang3.version>
 	</properties>
 
 	<dependencies>
@@ -538,7 +541,7 @@ under the License.
 			<dependency>
 				<groupId>org.apache.commons</groupId>
 				<artifactId>commons-lang3</artifactId>
-				<version>3.12.0</version>
+				<version>${commons-lang3.version}</version>
 			</dependency>
 
 			<dependency>
