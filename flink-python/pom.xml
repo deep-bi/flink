@@ -34,7 +34,7 @@ under the License.
 	<packaging>jar</packaging>
 
 	<properties>
-		<arrow.version>13.0.0</arrow.version>
+		<arrow.version>15.0.2</arrow.version>
 		<surefire.module.config><!--
 			CommonTestUtils#setEnv
 			-->--add-opens=java.base/java.util=ALL-UNNAMED <!--
@@ -408,6 +408,15 @@ under the License.
 			</dependency>
 
 			<dependency>
+				<!-- upstream 0.1 bundles netty 4.1.77, relocated so it cannot be overridden;
+				0.1-deepbi1 is the same build with netty 4.1.139. it stays below the netty-bom
+				version because 4.1.140+ rejects every grpc 1.48.1 stream -->
+				<groupId>org.apache.beam</groupId>
+				<artifactId>beam-vendor-grpc-1_48_1</artifactId>
+				<version>0.1-deepbi1</version>
+			</dependency>
+
+			<dependency>
 				<groupId>com.google.protobuf</groupId>
 				<artifactId>protobuf-java</artifactId>
 				<version>${protoc.version}</version>
@@ -673,11 +682,11 @@ under the License.
 									</excludes>
 								</filter>
 								<filter>
-									<artifact>org.apache.beam:beam-vendor-grpc-1_43_2</artifact>
+									<artifact>org.apache.beam:beam-vendor-grpc-1_48_1</artifact>
 									<excludes>
-										<exclude>org/apache/beam/vendor/grpc/v1p43p2/org/jboss/**</exclude>
+										<exclude>org/apache/beam/vendor/grpc/v1p48p1/org/jboss/**</exclude>
 										<exclude>schema/**</exclude>
-										<exclude>org/apache/beam/vendor/grpc/v1p43p2/org/eclipse/jetty/**</exclude>
+										<exclude>org/apache/beam/vendor/grpc/v1p48p1/org/eclipse/jetty/**</exclude>
 									</excludes>
 								</filter>
 								<filter>

@@ -60,6 +60,14 @@ under the License.
 				<enabled>false</enabled>
 			</releases>
 		</repository>
+		<repository>
+			<!-- deep.bi rebuilds of vendored artifacts, e.g. beam-vendor-grpc with patched netty -->
+			<id>deep-bi-github-artifact</id>
+			<url>https://raw.githubusercontent.com/deep-bi/maven-repo/main</url>
+			<snapshots>
+				<enabled>false</enabled>
+			</snapshots>
+		</repository>
 	</repositories>
 
 	<modules>
