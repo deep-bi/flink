@@ -9,14 +9,15 @@ This project bundles the following dependencies under the Apache Software Licens
 - com.fasterxml.jackson.core:jackson-annotations:2.15.3
 - com.fasterxml.jackson.core:jackson-core:2.15.3
 - com.fasterxml.jackson.core:jackson-databind:2.15.3
-- com.google.flatbuffers:flatbuffers-java:23.5.26
+- com.google.flatbuffers:flatbuffers-java:24.3.25
 - io.netty:netty-buffer:4.1.141.Final
 - io.netty:netty-common:4.1.141.Final
 - joda-time:joda-time:2.5
-- org.apache.arrow:arrow-format:15.0.2
-- org.apache.arrow:arrow-memory-core:15.0.2
-- org.apache.arrow:arrow-memory-netty:15.0.2
-- org.apache.arrow:arrow-vector:15.0.2
+- org.apache.arrow:arrow-format:17.0.0
+- org.apache.arrow:arrow-memory-core:17.0.0
+- org.apache.arrow:arrow-memory-netty:17.0.0
+- org.apache.arrow:arrow-memory-netty-buffer-patch:17.0.0
+- org.apache.arrow:arrow-vector:17.0.0
 - org.apache.beam:beam-model-fn-execution:2.43.0
 - org.apache.beam:beam-model-job-management:2.43.0
 - org.apache.beam:beam-model-pipeline:2.43.0
@@ -26,7 +27,7 @@ This project bundles the following dependencies under the Apache Software Licens
 - org.apache.beam:beam-sdks-java-core:2.43.0
 - org.apache.beam:beam-sdks-java-fn-execution:2.43.0
 - org.apache.beam:beam-vendor-guava-26_0-jre:0.1
-- org.apache.beam:beam-vendor-grpc-1_48_1:0.1
+- org.apache.beam:beam-vendor-grpc-1_48_1:0.1-deepbi1
 - com.alibaba:pemja:0.5.8
 
 This project bundles the following dependencies under the BSD license.
