@@ -76,7 +76,9 @@ object JsonGenerateUtils {
     valueType.getTypeRoot match {
       case CHAR | VARCHAR => s"$nodeFactoryTerm.textNode($valueTerm.toString())"
       case BOOLEAN => s"$nodeFactoryTerm.booleanNode($valueTerm)"
-      case DECIMAL => s"$nodeFactoryTerm.numberNode($valueTerm.toBigDecimal())"
+      // jackson 2.15+ keeps trailing zeros in numberNode; strip them to keep the output stable
+      case DECIMAL =>
+        s"$nodeFactoryTerm.numberNode($valueTerm.toBigDecimal().stripTrailingZeros())"
       case TINYINT | SMALLINT | INTEGER | BIGINT | FLOAT | DOUBLE =>
         s"$nodeFactoryTerm.numberNode($valueTerm)"
 

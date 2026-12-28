@@ -367,10 +367,24 @@ public class JsonRowSerializationSchema implements SerializationSchema<Row> {
             // convert decimal if necessary
             JsonNodeFactory nodeFactory = mapper.getNodeFactory();
             if (object instanceof BigDecimal) {
-                return nodeFactory.numberNode((BigDecimal) object);
+                return nodeFactory.numberNode(stripTrailingZeros((BigDecimal) object));
             }
-            return nodeFactory.numberNode(BigDecimal.valueOf(((Number) object).doubleValue()));
+            return nodeFactory.numberNode(
+                    stripTrailingZeros(BigDecimal.valueOf(((Number) object).doubleValue())));
         };
+    }
+
+    /**
+     * Jackson 2.15+ keeps trailing zeros in {@code numberNode}, so they are stripped here to keep
+     * the output stable.
+     */
+    private static BigDecimal stripTrailingZeros(BigDecimal decimal) {
+        try {
+            return decimal.stripTrailingZeros();
+        } catch (ArithmeticException e) {
+            // the scale would overflow, so keep the value as it is
+            return decimal;
+        }
     }
 
     private SerializationRuntimeConverter createBigIntegerConverter() {

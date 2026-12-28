@@ -633,6 +633,13 @@ public class JsonRowDataSerDeSchemaTest {
 
         String scientificDecimalResult = new String(scientificDecimalSerializer.serialize(rowData));
         assertThat(scientificDecimalResult).isEqualTo(scientificDecimalJson);
+
+        // plain mode keeps the declared scale, scientific mode strips trailing zeros
+        RowData trailingZeros = deserializer.deserialize("{\"decimal1\":100}".getBytes());
+        assertThat(new String(plainDecimalSerializer.serialize(trailingZeros)))
+                .isEqualTo("{\"decimal1\":100.000000,\"decimal2\":null,\"decimal3\":null}");
+        assertThat(new String(scientificDecimalSerializer.serialize(trailingZeros)))
+                .isEqualTo("{\"decimal1\":1E+2,\"decimal2\":null,\"decimal3\":null}");
     }
 
     @TestTemplate

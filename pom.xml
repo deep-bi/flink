@@ -133,7 +133,9 @@ under the License.
 		<flink.reuseForks>true</flink.reuseForks>
 		<flink.surefire.baseArgLine>-XX:+UseG1GC -Xms256m -XX:+IgnoreUnrecognizedVMOptions ${surefire.module.config}</flink.surefire.baseArgLine>
 		<flink.shaded.version>17.0</flink.shaded.version>
-		<flink.shaded.jackson.version>2.14.2</flink.shaded.jackson.version>
+		<flink.shaded.jackson.version>2.18.12</flink.shaded.jackson.version>
+		<!-- jackson 2.18.12 is only published with flink-shaded 20.1; the other shaded artifacts stay on 17.0 -->
+		<flink.shaded.jackson.release.version>20.1</flink.shaded.jackson.release.version>
 		<flink.markBundledAsOptional>true</flink.markBundledAsOptional>
 		<target.java.version>1.8</target.java.version>
 		<slf4j.version>1.7.36</slf4j.version>
@@ -365,13 +367,13 @@ under the License.
 			<dependency>
 				<groupId>org.apache.flink</groupId>
 				<artifactId>flink-shaded-jackson</artifactId>
-				<version>${flink.shaded.jackson.version}-${flink.shaded.version}</version>
+				<version>${flink.shaded.jackson.version}-${flink.shaded.jackson.release.version}</version>
 			</dependency>
 
 			<dependency>
 				<groupId>org.apache.flink</groupId>
 				<artifactId>flink-shaded-jackson-module-jsonSchema</artifactId>
-				<version>${flink.shaded.jackson.version}-${flink.shaded.version}</version>
+				<version>${flink.shaded.jackson.version}-${flink.shaded.jackson.release.version}</version>
 			</dependency>
 
 			<dependency>
