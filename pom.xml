@@ -150,7 +150,7 @@ under the License.
 		<scala.binary.version>2.12</scala.binary.version>
 		<chill.version>0.7.6</chill.version>
 		<!-- keep FlinkTestcontainersConfigurator.configureZookeeperContainer in sync -->
-		<zookeeper.version>3.7.2</zookeeper.version>
+		<zookeeper.version>3.8.8</zookeeper.version>
 		<!-- Project `flink-benchmarks` uses zk testing server in `curator-test` for performance
 		benchmark, please confirm it will not affect the benchmarks when the version is bumped. -->
 		<curator.version>5.4.0</curator.version>
@@ -173,7 +173,7 @@ under the License.
 		<okio.version>1.17.6</okio.version>
 		<testcontainers.version>2.0.5</testcontainers.version>
 		<lz4.version>1.10.3</lz4.version>
-		<commons.io.version>2.15.1</commons.io.version>
+		<commons.io.version>2.17.0</commons.io.version>
 		<japicmp.skip>false</japicmp.skip>
 		<flink.convergence.phase>validate</flink.convergence.phase>
 		<!--
@@ -503,6 +503,7 @@ under the License.
 				</exclusions>
 			</dependency>
 
+			<!-- zookeeper 3.8.8 is not published for flink-shaded 17.0; 20.1 keeps curator 5.4.0 and netty 4.1 -->
 			<dependency>
 				<groupId>org.apache.flink</groupId>
 				<artifactId>flink-shaded-zookeeper-3</artifactId>
