@@ -193,6 +193,10 @@ under the License.
 									<shadedPattern>org.apache.flink.kubernetes.shaded.org.snakeyaml</shadedPattern>
 								</relocation>
 								<relocation>
+									<pattern>META-INF/versions/9/org/yaml/snakeyaml</pattern>
+									<shadedPattern>META-INF/versions/9/org/apache/flink/kubernetes/shaded/org/yaml/snakeyaml</shadedPattern>
+								</relocation>
+								<relocation>
 									<pattern>org.yaml</pattern>
 									<shadedPattern>org.apache.flink.kubernetes.shaded.org.yaml</shadedPattern>
 								</relocation>
