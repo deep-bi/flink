@@ -92,7 +92,7 @@ public class CsvFormatOptions {
                     .booleanType()
                     .defaultValue(true)
                     .withDescription(
-                            "Enables representation of BigDecimal data type in scientific notation (default is true). For example, 100000 is encoded as 1E+5 by default, and will be written as 100000 if set this option to false. Note: Only when the value is not 0 and a multiple of 10 is converted to scientific notation.");
+                            "Enables representation of BigDecimal data type in scientific notation (default is true). For example, 100000 is encoded as 1E+5 by default, and will be written as 100000 if set this option to false (zeros up to the declared scale are kept, e.g. 100000.000 for DECIMAL(10, 3)). Note: Only when the value is not 0 and a multiple of 10 is converted to scientific notation.");
 
     private CsvFormatOptions() {}
 }

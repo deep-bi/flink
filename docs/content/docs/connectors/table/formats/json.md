@@ -144,7 +144,7 @@ Format Options
       <td>yes</td>
       <td style="word-wrap: break-word;">false</td>
       <td>Boolean</td>
-      <td>Encode all decimals as plain numbers instead of possible scientific notations. By default, decimals may be written using scientific notation. For example, <code>0.000000027</code> is encoded as <code>2.7E-8</code> by default, and will be written as <code>0.000000027</code> if set this option to true.</td>
+      <td>Encode all decimals as plain numbers instead of possible scientific notations. By default, decimals may be written using scientific notation. For example, <code>0.000000027</code> is encoded as <code>2.7E-8</code> by default, and will be written as <code>0.000000027</code> if set this option to true. Zeros up to the declared scale are kept, e.g. <code>100000.000</code> for <code>DECIMAL(10, 3)</code>.</td>
     </tr>
     <tr>
       <td><h5>json.encode.ignore-null-fields</h5></td>

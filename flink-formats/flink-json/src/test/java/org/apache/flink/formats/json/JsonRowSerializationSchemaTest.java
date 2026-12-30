@@ -70,6 +70,39 @@ public class JsonRowSerializationSchemaTest {
     }
 
     @Test
+    public void testSerializeDecimalWithTrailingZeros() {
+        final TypeInformation<Row> rowSchema =
+                Types.ROW_NAMED(
+                        new String[] {"f1", "f2", "f3"},
+                        Types.BIG_DEC,
+                        Types.BIG_DEC,
+                        Types.BIG_DEC);
+        final JsonRowSerializationSchema serializationSchema =
+                new JsonRowSerializationSchema.Builder(rowSchema).build();
+        open(serializationSchema);
+
+        final byte[] bytes =
+                serializationSchema.serialize(
+                        Row.of(new BigDecimal("100000.000"), new BigDecimal("1.200"), 100000));
+
+        assertThat(new String(bytes)).isEqualTo("{\"f1\":1E+5,\"f2\":1.2,\"f3\":1E+5}");
+    }
+
+    @Test
+    public void testSerializeDecimalWithOverflowingScale() {
+        final TypeInformation<Row> rowSchema = Types.ROW_NAMED(new String[] {"f1"}, Types.BIG_DEC);
+        final JsonRowSerializationSchema serializationSchema =
+                new JsonRowSerializationSchema.Builder(rowSchema).build();
+        open(serializationSchema);
+
+        // stripping the zeros would overflow the scale
+        final byte[] bytes =
+                serializationSchema.serialize(Row.of(new BigDecimal("100E+2147483647")));
+
+        assertThat(new String(bytes)).isEqualTo("{\"f1\":1.00E+2147483649}");
+    }
+
+    @Test
     public void testSerializationOfTwoRows() throws IOException {
         final TypeInformation<Row> rowSchema =
                 Types.ROW_NAMED(

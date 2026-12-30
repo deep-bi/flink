@@ -166,6 +166,10 @@ under the License.
 									<shadedPattern>META-INF/versions/19/org/apache/flink/kubernetes/shaded/com/fasterxml/jackson</shadedPattern>
 								</relocation>
 								<relocation>
+									<pattern>META-INF/versions/21/com/fasterxml/jackson</pattern>
+									<shadedPattern>META-INF/versions/21/org/apache/flink/kubernetes/shaded/com/fasterxml/jackson</shadedPattern>
+								</relocation>
+								<relocation>
 									<pattern>com.fasterxml.jackson</pattern>
 									<shadedPattern>org.apache.flink.kubernetes.shaded.com.fasterxml.jackson</shadedPattern>
 								</relocation>
@@ -187,6 +191,10 @@ under the License.
 								<relocation>
 									<pattern>org.snakeyaml</pattern>
 									<shadedPattern>org.apache.flink.kubernetes.shaded.org.snakeyaml</shadedPattern>
+								</relocation>
+								<relocation>
+									<pattern>META-INF/versions/9/org/yaml/snakeyaml</pattern>
+									<shadedPattern>META-INF/versions/9/org/apache/flink/kubernetes/shaded/org/yaml/snakeyaml</shadedPattern>
 								</relocation>
 								<relocation>
 									<pattern>org.yaml</pattern>

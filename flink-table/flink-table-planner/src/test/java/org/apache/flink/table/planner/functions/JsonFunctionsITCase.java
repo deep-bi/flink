@@ -881,6 +881,10 @@ class JsonFunctionsITCase extends BuiltInFunctionTestBase {
                                 "JSON_ARRAY(CAST(NULL AS STRING) ABSENT ON NULL)",
                                 "[]",
                                 STRING().notNull(),
+                                STRING().notNull())
+                        .testSqlResult(
+                                "JSON_ARRAY(CAST(100000 AS DECIMAL(10, 3)), CAST(1.2 AS DECIMAL(4, 3)))",
+                                "[1E+5,1.2]",
                                 STRING().notNull()),
                 TestSetSpec.forFunction(BuiltInFunctionDefinitions.JSON_ARRAY)
                         .onFieldsWithData(

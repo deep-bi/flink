@@ -306,7 +306,8 @@ public final class CsvRowSerializationSchema implements SerializationSchema<Row>
         } else if (info.equals(Types.DOUBLE)) {
             return (csvMapper, container, obj) -> container.numberNode((Double) obj);
         } else if (info.equals(Types.BIG_DEC)) {
-            return (csvMapper, container, obj) -> container.numberNode((BigDecimal) obj);
+            return (csvMapper, container, obj) ->
+                    container.numberNode(stripTrailingZeros((BigDecimal) obj));
         } else if (info.equals(Types.BIG_INT)) {
             return (csvMapper, container, obj) -> container.numberNode((BigInteger) obj);
         } else if (info.equals(Types.SQL_DATE)) {
@@ -340,6 +341,19 @@ public final class CsvRowSerializationSchema implements SerializationSchema<Row>
             return createByteArrayRuntimeConverter();
         } else {
             throw new RuntimeException("Unsupported type information '" + info + "'.");
+        }
+    }
+
+    /**
+     * Jackson 2.15+ keeps trailing zeros in {@code numberNode}, so they are stripped here to keep
+     * the number format stable.
+     */
+    private static BigDecimal stripTrailingZeros(BigDecimal decimal) {
+        try {
+            return decimal.stripTrailingZeros();
+        } catch (ArithmeticException e) {
+            // the scale would overflow, so keep the value as it is
+            return decimal;
         }
     }
 
